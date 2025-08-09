@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+/* Estilos personalizados para mantener el diseño */
+.hero-gradient {
+  background: linear-gradient(135deg, #faf5ff 0%, #f0fdf4 100%);
+}
+
+.intercambio-adultos {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+
+.intercambio-jovenes {
+  background: linear-gradient(135deg, #a855f7 0%, #9333ea 100%);
+}
+
+.programas-gradient {
+  background: linear-gradient(135deg, #faf5ff 0%, #f0fdf4 100%);
+}
+
+.testimonios-gradient {
+  background: linear-gradient(135deg, #faf5ff 0%, #f0fdf4 100%);
+}
+
+.contacto-gradient {
+  background: linear-gradient(135deg, #9333ea 0%, #059669 100%);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #9333ea 0%, #059669 100%);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #7c3aed 0%, #047857 100%);
+}
+
+.programa-btn {
+  background: linear-gradient(135deg, #9333ea 0%, #059669 100%);
+}
+
+.programa-btn:hover {
+  background: linear-gradient(135deg, #7c3aed 0%, #047857 100%);
+}
+
+/* Animaciones */
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.1;
+  }
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-pulse-custom {
+  animation: pulse 2s infinite;
+}
+
+.animate-bounce-custom {
+  animation: bounce 2s infinite;
+}

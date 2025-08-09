@@ -1,0 +1,1791 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecos del Saber - Intercambio Generacional</title>
+    <style>
+        /* Reset y base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif !important;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: #1f2937;
+        }
+        
+        /* Contenedor */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+        
+        .navbar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+        }
+        
+        .navbar-logo img {
+            height: 48px;
+            width: auto;
+        }
+        
+        .navbar-menu {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+        
+        .navbar-menu a {
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 500;
+            color: #374151;
+            transition: color 0.3s ease;
+        }
+        
+        .navbar-menu a:hover {
+            color: #9333ea;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #374151;
+            cursor: pointer;
+        }
+        
+        .mobile-menu {
+            display: none;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            margin-top: 8px;
+            padding: 16px 0;
+        }
+        
+        .mobile-menu a {
+            display: block;
+            padding: 12px 16px;
+            text-decoration: none;
+            color: #374151;
+            font-size: 18px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .mobile-menu a:hover {
+            color: #9333ea;
+            background: #f9fafb;
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #faf5ff 0%, #f0fdf4 100%);
+            padding-top: 80px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+        
+        .hero-text {
+            space-y: 32px;
+        }
+        
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 700;
+            color: #1f2937;
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: #64748b;
+            line-height: 1.6;
+            margin-bottom: 32px;
+            max-width: 500px;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #9333ea 0%, #059669 100%);
+            color: white;
+            font-size: 1.25rem;
+            font-weight: 600;
+            padding: 16px 32px;
+            border: none;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 20px 25px -5px rgba(147, 51, 234, 0.4);
+        }
+        
+        .btn-secondary {
+            border: 2px solid #9333ea;
+            color: #9333ea;
+            background: white;
+            font-size: 1.25rem;
+            font-weight: 600;
+            padding: 16px 32px;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+        
+        .btn-secondary:hover {
+            background: #9333ea;
+            color: white;
+        }
+        
+        .hero-image {
+            position: relative;
+        }
+        
+        .hero-image-container {
+            position: relative;
+            z-index: 10;
+        }
+        
+        .hero-image-bg {
+            background: linear-gradient(135deg, #a855f7 0%, #8b5cf6 100%);
+            border-radius: 50%;
+            padding: 32px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 50%;
+        }
+        
+        .hero-image-decoration {
+            position: absolute;
+            top: -16px;
+            right: -16px;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #fbbf24 0%, #10b981 100%);
+            border-radius: 50%;
+            opacity: 0.3;
+            z-index: -1;
+        }
+        
+        /* Secciones */
+        .section {
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .section-title {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #1f2937;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        
+        .section-subtitle {
+            font-size: 1.25rem;
+            color: #64748b;
+            text-align: center;
+            max-width: 768px;
+            margin: 0 auto 64px auto;
+        }
+        
+        /* Intercambio de Conocimientos */
+        .intercambio {
+            background: white;
+        }
+        
+        .intercambio-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: center;
+        }
+        
+        .intercambio-card {
+            position: relative;
+        }
+        
+        .intercambio-card-content {
+            border-radius: 24px;
+            padding: 32px;
+            color: white;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .intercambio-adultos {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+        
+        .intercambio-jovenes {
+            background: linear-gradient(135deg, #a855f7 0%, #9333ea 100%);
+        }
+        
+        .intercambio-icon {
+            width: 64px;
+            height: 64px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 16px;
+        }
+        
+        .intercambio-card h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        
+        .intercambio-card p {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            margin-bottom: 32px;
+        }
+        
+        .intercambio-list {
+            list-style: none;
+            space-y: 12px;
+        }
+        
+        .intercambio-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.125rem;
+            margin-bottom: 12px;
+        }
+        
+        .intercambio-list li::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        
+        .intercambio-decoration {
+            position: absolute;
+            bottom: -16px;
+            right: -16px;
+            width: 100%;
+            height: 100%;
+            border-radius: 24px;
+            opacity: 0.2;
+            z-index: -1;
+        }
+        
+        .intercambio-decoration-1 {
+            background: linear-gradient(135deg, #fbbf24 0%, #10b981 100%);
+        }
+        
+        .intercambio-decoration-2 {
+            background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+        }
+        
+        /* Programas */
+        .programas {
+            background: linear-gradient(135deg, #faf5ff 0%, #f0fdf4 100%);
+        }
+        
+        .programas-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+        
+        .programa-card {
+            position: relative;
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .programa-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .programa-image {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .programa-image img {
+            width: 100%;
+            height: 256px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .programa-card:hover .programa-image img {
+            transform: scale(1.1);
+        }
+        
+        .programa-badge {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: #9333ea;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        
+        .programa-content {
+            padding: 32px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .programa-content h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 16px;
+        }
+        
+        .programa-content p {
+            font-size: 1.125rem;
+            color: #64748b;
+            line-height: 1.6;
+            margin-bottom: 24px;
+            flex-grow: 1;
+        }
+        
+        .programa-btn {
+            background: linear-gradient(135deg, #9333ea 0%, #059669 100%);
+            color: white;
+            font-weight: 600;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            font-size: 1rem;
+        }
+        
+        .programa-btn:hover {
+            box-shadow: 0 10px 25px rgba(147, 51, 234, 0.4);
+        }
+        
+        .programa-decoration {
+            position: absolute;
+            top: -16px;
+            right: -16px;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            opacity: 0.2;
+            z-index: -1;
+        }
+        
+        /* Mentores */
+        .mentores {
+            background: white;
+        }
+        
+        .mentores-section {
+            margin-bottom: 64px;
+        }
+        
+        .mentores-section:last-child {
+            margin-bottom: 0;
+        }
+        
+        .mentores-section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 32px;
+        }
+        
+        .mentores-section-title.adultos {
+            color: #059669;
+        }
+        
+        .mentores-section-title.jovenes {
+            color: #9333ea;
+        }
+        
+        .mentores-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .mentor-card {
+            position: relative;
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .mentor-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .mentor-content {
+            padding: 32px;
+            text-align: center;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .mentor-image-container {
+            position: relative;
+            margin-bottom: 24px;
+        }
+        
+        .mentor-image {
+            width: 128px;
+            height: 128px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .mentor-badge {
+            position: absolute;
+            bottom: -8px;
+            right: -8px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.875rem;
+        }
+        
+        .mentor-badge.adulto {
+            background: #059669;
+            color: white;
+        }
+        
+        .mentor-badge.joven {
+            background: #9333ea;
+            color: white;
+        }
+        
+        .mentor-content h4 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 8px;
+        }
+        
+        .mentor-specialty {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .mentor-specialty.adulto {
+            color: #059669;
+        }
+        
+        .mentor-specialty.joven {
+            color: #9333ea;
+        }
+        
+        .mentor-experience {
+            color: #64748b;
+            margin-bottom: 24px;
+            flex-grow: 1;
+        }
+        
+        .mentor-btn {
+            font-weight: 600;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            color: white;
+        }
+        
+        .mentor-btn.adulto {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+        }
+        
+        .mentor-btn.joven {
+            background: linear-gradient(135deg, #9333ea 0%, #a855f7 100%);
+        }
+        
+        .mentor-btn:hover {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Testimonios */
+        .testimonios {
+            background: linear-gradient(135deg, #faf5ff 0%, #f0fdf4 100%);
+        }
+        
+        .testimonios-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+        
+        .testimonio-card {
+            position: relative;
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .testimonio-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .testimonio-content {
+            padding: 32px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .testimonio-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        
+        .testimonio-avatar {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 16px;
+        }
+        
+        .testimonio-info h4 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1f2937;
+        }
+        
+        .testimonio-info p {
+            color: #64748b;
+            margin-bottom: 8px;
+        }
+        
+        .testimonio-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        
+        .testimonio-badge.adulto {
+            background: #dcfce7;
+            color: #059669;
+        }
+        
+        .testimonio-badge.joven {
+            background: #f3e8ff;
+            color: #9333ea;
+        }
+        
+        .testimonio-quote {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .testimonio-quote-start {
+            font-size: 3rem;
+            color: #a855f7;
+            opacity: 0.3;
+            margin-bottom: 8px;
+        }
+        
+        .testimonio-text {
+            font-size: 1.125rem;
+            color: #374151;
+            line-height: 1.6;
+            font-style: italic;
+        }
+        
+        .testimonio-quote-end {
+            font-size: 3rem;
+            color: #a855f7;
+            opacity: 0.3;
+            text-align: right;
+        }
+        
+        /* Contacto */
+        .contacto {
+            background: linear-gradient(135deg, #9333ea 0%, #059669 100%);
+            color: white;
+        }
+        
+        .contacto-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+        
+        .contacto-info h2 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+        
+        .contacto-info > p {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            margin-bottom: 32px;
+        }
+        
+        .contacto-details {
+            space-y: 16px;
+            margin-bottom: 32px;
+        }
+        
+        .contacto-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        
+        .contacto-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        
+        .contacto-item-info p:first-child {
+            font-weight: 600;
+        }
+        
+        .contacto-item-info p:last-child {
+            opacity: 0.9;
+        }
+        
+        .contacto-form {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 32px;
+        }
+        
+        .contacto-form h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+        
+        .contacto-form p {
+            font-size: 1.125rem;
+            opacity: 0.9;
+            margin-bottom: 24px;
+        }
+        
+        .contacto-form input {
+            width: 100%;
+            padding: 16px 24px;
+            font-size: 1.125rem;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 9999px;
+            color: white;
+            margin-bottom: 16px;
+        }
+        
+        .contacto-form input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .contacto-form input:focus {
+            outline: none;
+            border-color: rgba(255, 255, 255, 0.5);
+            box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
+        }
+        
+        .contacto-form button {
+            width: 100%;
+            background: white;
+            color: #9333ea;
+            font-weight: 600;
+            padding: 16px 24px;
+            border: none;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.125rem;
+        }
+        
+        .contacto-form button:hover {
+            background: #f3f4f6;
+        }
+        
+        /* Footer */
+        .footer {
+            background: #111827;
+            color: white;
+            padding: 48px 0;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 32px;
+            margin-bottom: 32px;
+        }
+        
+        .footer-logo img {
+            height: 64px;
+            width: auto;
+            margin-bottom: 16px;
+            filter: brightness(0) invert(1);
+        }
+        
+        .footer-description {
+            font-size: 1.125rem;
+            line-height: 1.6;
+            color: #d1d5db;
+            max-width: 400px;
+        }
+        
+        .footer-section h4 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        
+        .footer-links {
+            list-style: none;
+            space-y: 8px;
+        }
+        
+        .footer-links li {
+            margin-bottom: 8px;
+        }
+        
+        .footer-links a {
+            color: #d1d5db;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .footer-contact {
+            color: #d1d5db;
+            margin-bottom: 8px;
+        }
+        
+        .footer-social {
+            display: flex;
+            gap: 16px;
+            margin-top: 24px;
+        }
+        
+        .footer-social a {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .footer-social a:hover {
+            transform: scale(1.2);
+            color: #a855f7;
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid #374151;
+            padding-top: 24px;
+            text-align: center;
+            color: #9ca3af;
+        }
+        
+        /* WhatsApp Float */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            width: 64px;
+            height: 64px;
+            background: #25d366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            text-decoration: none;
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .whatsapp-float:hover {
+            background: #128c7e;
+            transform: scale(1.1);
+            box-shadow: 0 15px 35px rgba(37, 211, 102, 0.4);
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        
+        .modal.show {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            background: linear-gradient(135deg, #9333ea 0%, #059669 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 24px 24px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .modal-header p {
+            opacity: 0.9;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        
+        .modal-close:hover {
+            color: #d1d5db;
+        }
+        
+        .modal-body {
+            padding: 32px;
+        }
+        
+        .user-type-grid {
+            display: grid;
+            gap: 24px;
+        }
+        
+        .user-type-btn {
+            padding: 24px;
+            border: 2px solid #e5e7eb;
+            border-radius: 16px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+        
+        .user-type-btn:hover {
+            border-color: #9333ea;
+            background: #faf5ff;
+        }
+        
+        .user-type-content {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .user-type-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        
+        .user-type-icon.adulto {
+            background: #dcfce7;
+        }
+        
+        .user-type-icon.joven {
+            background: #f3e8ff;
+        }
+        
+        .user-type-info h4 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 4px;
+        }
+        
+        .user-type-info p {
+            color: #64748b;
+        }
+        
+        .modal-help {
+            background: #dbeafe;
+            padding: 24px;
+            border-radius: 16px;
+            margin-top: 24px;
+        }
+        
+        .modal-help p {
+            color: #1e40af;
+            font-weight: 500;
+        }
+        
+        /* Decoraciones */
+        .decoration {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.3;
+            z-index: -1;
+        }
+        
+        .decoration-1 {
+            top: 40px;
+            left: 40px;
+            width: 80px;
+            height: 80px;
+            background: #dcfce7;
+        }
+        
+        .decoration-2 {
+            bottom: 80px;
+            right: 80px;
+            width: 64px;
+            height: 64px;
+            background: #f3e8ff;
+        }
+        
+        .decoration-3 {
+            top: 80px;
+            right: 40px;
+            width: 96px;
+            height: 96px;
+            background: #fef3c7;
+            animation: pulse 2s infinite;
+        }
+        
+        .decoration-4 {
+            bottom: 160px;
+            left: 80px;
+            width: 64px;
+            height: 64px;
+            background: #dcfce7;
+            animation: bounce 2s infinite;
+        }
+        
+        /* Animaciones */
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.1; }
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .navbar-menu {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .intercambio-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+            
+            .programas-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .mentores-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .testimonios-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contacto-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 16px;
+            }
+            
+            .section {
+                padding: 60px 0;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.25rem;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+            }
+            
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .programas-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .testimonios-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .mentores-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+     Navbar 
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-content">
+                <div class="navbar-logo">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='48' viewBox='0 0 120 48'%3E%3Crect width='120' height='48' fill='%239333ea'/%3E%3Ctext x='60' y='30' text-anchor='middle' fill='white' font-family='Arial' font-size='12' font-weight='bold'%3EEcos del Saber%3C/text%3E%3C/svg%3E" alt="Ecos del Saber">
+                </div>
+                
+                <ul class="navbar-menu">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#programas">Programas</a></li>
+                    <li><a href="#mentores">Mentores</a></li>
+                    <li><a href="#testimonios">Testimonios</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+
+                <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+            </div>
+
+            <div class="mobile-menu" id="mobileMenu">
+                <a href="#inicio" onclick="closeMobileMenu()">Inicio</a>
+                <a href="#programas" onclick="closeMobileMenu()">Programas</a>
+                <a href="#mentores" onclick="closeMobileMenu()">Mentores</a>
+                <a href="#testimonios" onclick="closeMobileMenu()">Testimonios</a>
+                <a href="#contacto" onclick="closeMobileMenu()">Contacto</a>
+            </div>
+        </div>
+    </nav>
+
+     WhatsApp Float 
+    <a href="https://wa.me/56912345678" target="_blank" class="whatsapp-float" aria-label="Contactar por WhatsApp">💬</a>
+
+     Hero Section 
+    <section id="inicio" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">Intercambio Generacional</h1>
+                    <p class="hero-subtitle">
+                        En Ecos del Saber creemos que el aprendizaje no tiene edad. Conectamos generaciones a través del conocimiento, creando un espacio donde la experiencia se encuentra con la innovación.
+                    </p>
+                    <div class="hero-buttons">
+                        <button class="btn-primary" onclick="openModal()">Participa</button>
+                        <button class="btn-secondary" onclick="scrollToSection('programas')">Conoce más</button>
+                    </div>
+                </div>
+
+                <div class="hero-image">
+                    <div class="hero-image-container">
+                        <div class="hero-image-bg">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Ccircle cx='200' cy='200' r='200' fill='%23f8fafc'/%3E%3Ctext x='200' y='180' text-anchor='middle' fill='%236b7280' font-family='Arial' font-size='16' font-weight='bold'%3EIntercambio%3C/text%3E%3Ctext x='200' y='220' text-anchor='middle' fill='%236b7280' font-family='Arial' font-size='16' font-weight='bold'%3EGeneracional%3C/text%3E%3C/svg%3E" alt="Intercambio Generacional">
+                        </div>
+                    </div>
+                    <div class="hero-image-decoration"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     Intercambio de Conocimientos 
+    <section class="section intercambio">
+        <div class="container">
+            <div class="decoration decoration-1"></div>
+            <div class="decoration decoration-2"></div>
+            
+            <h2 class="section-title">¿Cómo funciona nuestro intercambio?</h2>
+            <p class="section-subtitle">
+                Creamos conexiones significativas donde cada generación aporta sus fortalezas únicas
+            </p>
+
+            <div class="intercambio-grid">
+                <div class="intercambio-card">
+                    <div class="intercambio-card-content intercambio-adultos">
+                        <div class="intercambio-icon">👨‍🏫</div>
+                        <h3>Adultos Mayores Enseñan</h3>
+                        <p>
+                            Comparten décadas de experiencia en oficios tradicionales, cocina, jardinería, 
+                            carpintería y sabiduría de vida con las nuevas generaciones.
+                        </p>
+                        <ul class="intercambio-list">
+                            <li>Oficios tradicionales</li>
+                            <li>Cocina y recetas familiares</li>
+                            <li>Jardinería y huertos</li>
+                            <li>Experiencias de vida</li>
+                        </ul>
+                    </div>
+                    <div class="intercambio-decoration intercambio-decoration-1"></div>
+                </div>
+
+                <div class="intercambio-card">
+                    <div class="intercambio-card-content intercambio-jovenes">
+                        <div class="intercambio-icon">👩‍💻</div>
+                        <h3>Jóvenes Enseñan</h3>
+                        <p>
+                            Comparten sus habilidades digitales y tecnológicas, ayudando a los adultos mayores 
+                            a conectarse con el mundo digital de manera sencilla y práctica.
+                        </p>
+                        <ul class="intercambio-list">
+                            <li>Uso de smartphones y tablets</li>
+                            <li>Redes sociales y comunicación</li>
+                            <li>Aplicaciones útiles</li>
+                            <li>Seguridad digital</li>
+                        </ul>
+                    </div>
+                    <div class="intercambio-decoration intercambio-decoration-2"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     Programas 
+    <section id="programas" class="section programas">
+        <div class="container">
+            <div class="decoration decoration-3"></div>
+            <div class="decoration decoration-4"></div>
+            
+            <h2 class="section-title">Nuestros Programas</h2>
+            <p class="section-subtitle">
+                Experiencias de aprendizaje únicas donde cada generación aporta y recibe conocimientos valiosos
+            </p>
+
+            <div class="programas-grid">
+                <div class="programa-card">
+                    <div class="programa-image">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='250' viewBox='0 0 400 250'%3E%3Crect width='400' height='250' fill='%23f59e0b'/%3E%3Ctext x='200' y='120' text-anchor='middle' fill='white' font-family='Arial' font-size='18' font-weight='bold'%3ECocina%3C/text%3E%3Ctext x='200' y='145' text-anchor='middle' fill='white' font-family='Arial' font-size='18' font-weight='bold'%3ETradicional%3C/text%3E%3C/svg%3E" alt="Cocina tradicional con tecnología">
+                        <div class="programa-badge">Intercambio Culinario</div>
+                    </div>
+                    <div class="programa-content">
+                        <h3>Cocina Tradicional + Apps de Recetas</h3>
+                        <p>Los adultos enseñan recetas familiares mientras los jóvenes muestran apps de cocina y conversión de medidas.</p>
+                        <button class="programa-btn" onclick="showProgramInfo(0)">Conoce más</button>
+                    </div>
+                    <div class="programa-decoration" style="background: #a855f7;"></div>
+                </div>
+
+                <div class="programa-card">
+                    <div class="programa-image">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='250' viewBox='0 0 400 250'%3E%3Crect width='400' height='250' fill='%2310b981'/%3E%3Ctext x='200' y='120' text-anchor='middle' fill='white' font-family='Arial' font-size='18' font-weight='bold'%3ECarpintería%3C/text%3E%3Ctext x='200' y='145' text-anchor='middle' fill='white' font-family='Arial' font-size='18' font-weight='bold'%3EDigital%3C/text%3E%3C/svg%3E" alt="Carpintería con diseño digital">
+                        <div class="programa-badge">Oficios + Tecnología</div>
+                    </div>
+                    <div class="programa-content">
+                        <h3>Carpintería + Diseño Digital</h3>
+                        <p>Técnicas tradicionales de carpintería combinadas con herramientas de diseño digital y medición.</p>
+                        <button class="programa-btn" onclick="showProgramInfo(1)">Conoce más</button>
+                    </div>
+                    <div class="programa-decoration" style="background: #10b981;"></div>
+                </div>
+
+                <div class="programa-card">
+                    <div class="programa-image">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='250' viewBox='0 0 400 250'%3E%3Crect width='400' height='250' fill='%2306b6d4'/%3E%3Ctext x='200' y='120' text-anchor='middle' fill='white' font-family='Arial' font-size='18' font-weight='bold'%3EJardinería%3C/text%3E%3Ctext x='200' y='145' text-anchor='middle' fill='white' font-family='Arial' font-size='18' font-weight='bold'%3EApps%3C/text%3E%3C/svg%3E" alt="Jardinería con aplicaciones">
+                        <div class="programa-badge">Agricultura Digital</div>
+                    </div>
+                    <div class="programa-content">
+                        <h3>Jardinería + Apps Agrícolas</h3>
+                        <p>Sabiduría en cultivos tradicionales junto con aplicaciones para identificar plantas y clima.</p>
+                        <button class="programa-btn" onclick="showProgramInfo(2)">Conoce más</button>
+                    </div>
+                    <div class="programa-decoration" style="background: #fbbf24;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     Mentores 
+    <section id="mentores" class="section mentores">
+        <div class="container">
+            <div class="decoration decoration-1"></div>
+            <div class="decoration decoration-2"></div>
+            
+            <h2 class="section-title">Conoce a nuestros Mentores</h2>
+            <p class="section-subtitle">
+                Personas extraordinarias que comparten sus conocimientos y pasión por enseñar
+            </p>
+
+             Mentores Adultos Mayores 
+            <div class="mentores-section">
+                <h3 class="mentores-section-title adultos">Mentores de Experiencia</h3>
+                <div class="mentores-grid">
+                    <div class="mentor-card">
+                        <div class="mentor-content">
+                            <div class="mentor-image-container">
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Ccircle cx='75' cy='75' r='75' fill='%23059669'/%3E%3Ctext x='75' y='85' text-anchor='middle' fill='white' font-family='Arial' font-size='14' font-weight='bold'%3EMaría G.%3C/text%3E%3C/svg%3E" alt="María González" class="mentor-image">
+                                <div class="mentor-badge adulto">👨‍🏫</div>
+                            </div>
+                            <h4>María González</h4>
+                            <p class="mentor-specialty adulto">Maestra de cocina tradicional</p>
+                            <p class="mentor-experience">40 años de experiencia culinaria</p>
+                            <button class="mentor-btn adulto" onclick="showMentorInfo('adulto', 0)">Conocer más</button>
+                        </div>
+                        <div class="programa-decoration" style="background: #10b981;"></div>
+                    </div>
+
+                    <div class="mentor-card">
+                        <div class="mentor-content">
+                            <div class="mentor-image-container">
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Ccircle cx='75' cy='75' r='75' fill='%23059669'/%3E%3Ctext x='75' y='85' text-anchor='middle' fill='white' font-family='Arial' font-size='14' font-weight='bold'%3ECarlos R.%3C/text%3E%3C/svg%3E" alt="Carlos Ruiz" class="mentor-image">
+                                <div class="mentor-badge adulto">👨‍🏫</div>
+                            </div>
+                            <h4>Carlos Ruiz</h4>
+                            <p class="mentor-specialty adulto">Maestro carpintero</p>
+                            <p class="mentor-experience">35 años creando muebles artesanales</p>
+                            <button class="mentor-btn adulto" onclick="showMentorInfo('adulto', 1)">Conocer más</button>
+                        </div>
+                        <div class="programa-decoration" style="background: #10b981;"></div>
+                    </div>
+                </div>
+            </div>
+
+             Mentores Jóvenes 
+            <div class="mentores-section">
+                <h3 class="mentores-section-title jovenes">Mentores Digitales</h3>
+                <div class="mentores-grid">
+                    <div class="mentor-card">
+                        <div class="mentor-content">
+                            <div class="mentor-image-container">
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Ccircle cx='75' cy='75' r='75' fill='%239333ea'/%3E%3Ctext x='75' y='85' text-anchor='middle' fill='white' font-family='Arial' font-size='14' font-weight='bold'%3ESofía M.%3C/text%3E%3C/svg%3E" alt="Sofía Morales" class="mentor-image">
+                                <div class="mentor-badge joven">👩‍💻</div>
+                            </div>
+                            <h4>Sofía Morales</h4>
+                            <p class="mentor-specialty joven">Desarrolladora de apps</p>
+                            <p class="mentor-experience">Especialista en tecnología para adultos mayores</p>
+                            <button class="mentor-btn joven" onclick="showMentorInfo('joven', 0)">Conocer más</button>
+                        </div>
+                        <div class="programa-decoration" style="background: #a855f7;"></div>
+                    </div>
+
+                    <div class="mentor-card">
+                        <div class="mentor-content">
+                            <div class="mentor-image-container">
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Ccircle cx='75' cy='75' r='75' fill='%239333ea'/%3E%3Ctext x='75' y='85' text-anchor='middle' fill='white' font-family='Arial' font-size='14' font-weight='bold'%3EDiego H.%3C/text%3E%3C/svg%3E" alt="Diego Herrera" class="mentor-image">
+                                <div class="mentor-badge joven">👩‍💻</div>
+                            </div>
+                            <h4>Diego Herrera</h4>
+                            <p class="mentor-specialty joven">Diseñador UX/UI</p>
+                            <p class="mentor-experience">Experto en interfaces accesibles</p>
+                            <button class="mentor-btn joven" onclick="showMentorInfo('joven', 1)">Conocer más</button>
+                        </div>
+                        <div class="programa-decoration" style="background: #a855f7;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     Testimonios 
+    <section id="testimonios" class="section testimonios">
+        <div class="container">
+            <div class="decoration decoration-3"></div>
+            <div class="decoration decoration-4"></div>
+            
+            <h2 class="section-title">Historias que Inspiran</h2>
+            <p class="section-subtitle">
+                Descubre cómo nuestro programa ha transformado vidas y creado conexiones especiales
+            </p>
+
+            <div class="testimonios-grid">
+                <div class="testimonio-card">
+                    <div class="testimonio-content">
+                        <div class="testimonio-header">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23059669'/%3E%3Ctext x='32' y='38' text-anchor='middle' fill='white' font-family='Arial' font-size='12' font-weight='bold'%3EE.V%3C/text%3E%3C/svg%3E" alt="Elena Vásquez" class="testimonio-avatar">
+                            <div class="testimonio-info">
+                                <h4>Elena Vásquez</h4>
+                                <p>68 años</p>
+                                <span class="testimonio-badge adulto">Adulto Mayor</span>
+                            </div>
+                        </div>
+                        
+                        <div class="testimonio-quote">
+                            <div class="testimonio-quote-start">"</div>
+                            <p class="testimonio-text">
+                                Aprender a usar WhatsApp me cambió la vida. Ahora puedo hablar con mis nietos todos los días y ellos aprenden mis recetas de empanadas.
+                            </p>
+                            <div class="testimonio-quote-end">"</div>
+                        </div>
+                    </div>
+                    <div class="programa-decoration" style="background: #a855f7;"></div>
+                </div>
+
+                <div class="testimonio-card">
+                    <div class="testimonio-content">
+                        <div class="testimonio-header">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%239333ea'/%3E%3Ctext x='32' y='38' text-anchor='middle' fill='white' font-family='Arial' font-size='12' font-weight='bold'%3EM.S%3C/text%3E%3C/svg%3E" alt="Mateo Silva" class="testimonio-avatar">
+                            <div class="testimonio-info">
+                                <h4>Mateo Silva</h4>
+                                <p>22 años</p>
+                                <span class="testimonio-badge joven">Joven</span>
+                            </div>
+                        </div>
+                        
+                        <div class="testimonio-quote">
+                            <div class="testimonio-quote-start">"</div>
+                            <p class="testimonio-text">
+                                Don Carlos me enseñó carpintería tradicional que no se aprende en YouTube. Es increíble la paciencia y sabiduría que tiene.
+                            </p>
+                            <div class="testimonio-quote-end">"</div>
+                        </div>
+                    </div>
+                    <div class="programa-decoration" style="background: #10b981;"></div>
+                </div>
+
+                <div class="testimonio-card">
+                    <div class="testimonio-content">
+                        <div class="testimonio-header">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23059669'/%3E%3Ctext x='32' y='38' text-anchor='middle' fill='white' font-family='Arial' font-size='12' font-weight='bold'%3ER.M%3C/text%3E%3C/svg%3E" alt="Roberto Mendoza" class="testimonio-avatar">
+                            <div class="testimonio-info">
+                                <h4>Roberto Mendoza</h4>
+                                <p>72 años</p>
+                                <span class="testimonio-badge adulto">Adulto Mayor</span>
+                            </div>
+                        </div>
+                        
+                        <div class="testimonio-quote">
+                            <div class="testimonio-quote-start">"</div>
+                            <p class="testimonio-text">
+                                Los jóvenes me ayudaron a crear mi cuenta de banco digital. Ahora puedo hacer transferencias sin salir de casa.
+                            </p>
+                            <div class="testimonio-quote-end">"</div>
+                        </div>
+                    </div>
+                    <div class="programa-decoration" style="background: #fbbf24;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    Contacto 
+    <section id="contacto" class="section contacto">
+        <div class="container">
+            <div class="contacto-grid">
+                <div class="contacto-info">
+                    <h2>¿Listo para comenzar?</h2>
+                    <p>
+                        Únete a nuestra comunidad de aprendizaje intergeneracional y descubre todo lo que puedes enseñar y aprender.
+                    </p>
+                    
+                    <div class="contacto-details">
+                        <div class="contacto-item">
+                            <div class="contacto-icon">📞</div>
+                            <div class="contacto-item-info">
+                                <p>Teléfono</p>
+                                <p>+56 9 1234 5678</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contacto-item">
+                            <div class="contacto-icon">✉️</div>
+                            <div class="contacto-item-info">
+                                <p>Email</p>
+                                <p>ecosdelsaber@org.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contacto-item">
+                            <div class="contacto-icon">📍</div>
+                            <div class="contacto-item-info">
+                                <p>Ubicación</p>
+                                <p>CDMX, México</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contacto-form">
+                    <h3>Mantente informado</h3>
+                    <p>
+                        Recibe noticias sobre nuevos programas y eventos de intercambio generacional.
+                    </p>
+                    
+                    <form onsubmit="handleContactForm(event)">
+                        <input type="email" placeholder="Tu correo electrónico" required>
+                        <button type="submit">Comenzar ahora</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     Footer 
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="footer-logo">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='64' viewBox='0 0 160 64'%3E%3Crect width='160' height='64' fill='%23ffffff'/%3E%3Ctext x='80' y='40' text-anchor='middle' fill='%23000000' font-family='Arial' font-size='14' font-weight='bold'%3EEcos del Saber%3C/text%3E%3C/svg%3E" alt="Ecos del Saber">
+                    </div>
+                    <p class="footer-description">
+                        Conectando generaciones a través del conocimiento. Creamos puentes entre la sabiduría tradicional y la innovación digital.
+                    </p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Programas</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Intercambio Culinario</a></li>
+                        <li><a href="#">Oficios + Tecnología</a></li>
+                        <li><a href="#">Agricultura Digital</a></li>
+                        <li><a href="#">Mentorías</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <div class="footer-contact">+56 9 1234 5678</div>
+                    <div class="footer-contact">ecosdelsaber@org.com</div>
+                    <div class="footer-contact">CDMX, México</div>
+                    
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook">📘</a>
+                        <a href="#" aria-label="Instagram">📷</a>
+                        <a href="#" aria-label="WhatsApp">💬</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Ecos del Saber. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+     Modal 
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <h2>Participa en Ecos del Saber</h2>
+                    <p>Únete a nuestra comunidad de aprendizaje</p>
+                </div>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            
+            <div class="modal-body">
+                <h3 style="text-align: center; margin-bottom: 24px; font-size: 1.5rem; font-weight: 700; color: #1f2937;">¿Cómo quieres participar?</h3>
+                
+                <div class="user-type-grid">
+                    <button class="user-type-btn" onclick="selectUserType('adulto')">
+                        <div class="user-type-content">
+                            <div class="user-type-icon adulto">👨‍🏫</div>
+                            <div class="user-type-info">
+                                <h4>Soy Adulto Mayor</h4>
+                                <p>Quiero enseñar un oficio o compartir experiencias</p>
+                            </div>
+                        </div>
+                    </button>
+                    
+                    <button class="user-type-btn" onclick="selectUserType('joven')">
+                        <div class="user-type-content">
+                            <div class="user-type-icon joven">👩‍💻</div>
+                            <div class="user-type-info">
+                                <h4>Soy Joven</h4>
+                                <p>Quiero enseñar tecnología o aprender un oficio</p>
+                            </div>
+                        </div>
+                    </button>
+                </div>
+                
+                <div class="modal-help">
+                    <p>💡 ¿Necesitas ayuda? Llámanos al +56 9 1234 5678 y te ayudaremos con el proceso de registro.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navegación suave
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                const offsetTop = element.offsetTop - 80;
+                window.scrollTo({
+                    top: offsetTop,
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        // Menú móvil
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.style.display = mobileMenu.style.display === 'block' ? 'none' : 'block';
+        }
+
+        function closeMobileMenu() {
+            document.getElementById('mobileMenu').style.display = 'none';
+        }
+
+        // Modal
+        function openModal() {
+            document.getElementById('modal').classList.add('show');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('show');
+        }
+
+        function selectUserType(type) {
+            const typeText = type === 'adulto' ? 'Adulto Mayor' : 'Joven';
+            alert(`¡Gracias por tu interés! Te contactaremos pronto para coordinar tu participación como ${typeText}.`);
+            closeModal();
+        }
+
+        // Información de programas
+        function showProgramInfo(index) {
+            const programas = [
+                {
+                    titulo: "Cocina Tradicional + Apps de Recetas",
+                    descripcion: "Los adultos enseñan recetas familiares mientras los jóvenes muestran apps de cocina y conversión de medidas.",
+                    duracion: "2 horas por sesión, 1 vez por semana",
+                    participantes: "4-6 personas por grupo"
+                },
+                {
+                    titulo: "Carpintería + Diseño Digital",
+                    descripcion: "Técnicas tradicionales de carpintería combinadas con herramientas de diseño digital y medición.",
+                    duracion: "3 horas por sesión, 1 vez por semana",
+                    participantes: "6-8 personas por grupo"
+                },
+                {
+                    titulo: "Jardinería + Apps Agrícolas",
+                    descripcion: "Sabiduría en cultivos tradicionales junto con aplicaciones para identificar plantas y clima.",
+                    duracion: "2.5 horas por sesión, 1 vez por semana",
+                    participantes: "6-10 personas por grupo"
+                }
+            ];
+            
+            const programa = programas[index];
+            alert(`${programa.titulo}\n\n${programa.descripcion}\n\nDuración: ${programa.duracion}\nParticipantes: ${programa.participantes}\n\n¡Inscríbete llamando al +56 9 1234 5678!`);
+        }
+
+        // Información de mentores
+        function showMentorInfo(type, index) {
+            const mentoresAdultos = [
+                {
+                    nombre: "María González",
+                    especialidad: "Maestra de cocina tradicional",
+                    biografia: "María comenzó a cocinar a los 12 años junto a su abuela en el campo. Durante 40 años perfeccionó recetas familiares que han pasado de generación en generación."
+                },
+                {
+                    nombre: "Carlos Ruiz",
+                    especialidad: "Maestro carpintero",
+                    biografia: "Carlos aprendió carpintería de su padre a los 16 años. Durante 35 años ha creado muebles únicos usando técnicas tradicionales."
+                }
+            ];
+            
+            const mentoresJovenes = [
+                {
+                    nombre: "Sofía Morales",
+                    especialidad: "Desarrolladora de apps",
+                    biografia: "Sofía es ingeniera en informática con 8 años de experiencia en desarrollo de aplicaciones. Se especializa en crear interfaces amigables para adultos mayores."
+                },
+                {
+                    nombre: "Diego Herrera",
+                    especialidad: "Diseñador UX/UI",
+                    biografia: "Diego es diseñador UX/UI con 6 años de experiencia en crear experiencias digitales accesibles. Se especializa en diseño inclusivo."
+                }
+            ];
+            
+            const mentor = type === 'adulto' ? mentoresAdultos[index] : mentoresJovenes[index];
+            alert(`${mentor.nombre}\n${mentor.especialidad}\n\n${mentor.biografia}\n\n¿Interesado en una mentoría? ¡Contáctanos al +56 9 1234 5678!`);
+        }
+
+        // Formulario de contacto
+        function handleContactForm(event) {
+            event.preventDefault();
+            const email = event.target.querySelector('input[type="email"]').value;
+            alert(`¡Gracias por tu interés! Te contactaremos pronto a ${email} con información sobre nuestros programas.`);
+            event.target.reset();
+        }
+
+        // Cerrar modal al hacer clic fuera
+        window.addEventListener('click', function(event) {
+            const modal = document.getElementById('modal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Navegación suave para enlaces
+        document.addEventListener('DOMContentLoaded', function() {
+            const links = document.querySelectorAll('a[href^="#"]');
+            links.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    scrollToSection(targetId);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
